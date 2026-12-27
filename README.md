@@ -20,11 +20,24 @@ npm run preview
 
 El resultado estático queda en `dist/` y puede desplegarse en Vercel, Netlify, Cloudflare Pages o cualquier hosting estático.
 
-## Preview en Cloudflare Pages
+## Despliegue en Cloudflare Workers
+
+Este proyecto genera un sitio estático en `dist/`. La configuración `wrangler.jsonc` le indica a Wrangler que publique ese directorio como assets estáticos, sin necesitar el adaptador SSR de Astro.
+
+En **Workers & Pages → knekro-astro-v2 → Settings → Builds**, configura:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Version command: déjalo vacío o en su valor predeterminado
+- Root directory: `.` (la raíz del repositorio, no `dist`)
+
+Después del despliegue, añade `knekro.kuroshitec.com` en la configuración del Worker, en **Domains & Routes**. La zona DNS `kuroshitec.com` debe estar activa en la misma cuenta Cloudflare.
+
+## Alternativa: Cloudflare Pages
 
 El repositorio puede ser público porque este proyecto no contiene claves, servicios privados ni variables de entorno.
 
-1. Crea un repositorio público en GitHub y sube el proyecto.
+1. Crea un proyecto de Pages en Cloudflare y conéctalo al repositorio público de GitHub.
 2. En Cloudflare, abre **Workers & Pages → Create application → Pages → Import a repository**.
 3. Selecciona el repositorio y configura:
    - Framework preset: `Astro`
