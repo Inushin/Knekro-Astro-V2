@@ -20,6 +20,22 @@ npm run preview
 
 El resultado estático queda en `dist/` y puede desplegarse en Vercel, Netlify, Cloudflare Pages o cualquier hosting estático.
 
+## Preview en Cloudflare Pages
+
+El repositorio puede ser público porque este proyecto no contiene claves, servicios privados ni variables de entorno.
+
+1. Crea un repositorio público en GitHub y sube el proyecto.
+2. En Cloudflare, abre **Workers & Pages → Create application → Pages → Import a repository**.
+3. Selecciona el repositorio y configura:
+   - Framework preset: `Astro`
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Node.js version: `22.23.4`
+4. En el despliegue, abre **Custom domains** y añade `knekro.kuroshitec.com`.
+5. Cloudflare debe crear o validar el registro DNS correspondiente dentro de la zona `kuroshitec.com`.
+
+La preview queda indexable por buscadores. Si se aprueba la propuesta para publicarla en otro dominio, actualiza los metadatos SEO y la URL canonical antes del cambio.
+
 ## Notas
 
 - Propuesta conceptual no oficial.
