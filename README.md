@@ -20,7 +20,7 @@ npm run preview
 
 El resultado estático queda en `dist/` y puede desplegarse en Vercel, Netlify, Cloudflare Pages o cualquier hosting estático.
 
-## Despliegue en Cloudflare Workers
+## Despliegue en Cloudflare Workers 
 
 Este proyecto genera un sitio estático en `dist/`. La configuración `wrangler.jsonc` le indica a Wrangler que publique ese directorio como assets estáticos, sin necesitar el adaptador SSR de Astro.
 
